@@ -1,14 +1,20 @@
-# LETTERFALL
+# u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01-entry
 
-An original word game for the make.fun **u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01** bounty.
+[![make.fun · u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01.svg)](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01?utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
+[![rank](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/sagaevil530/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01-entry/rank.svg)](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
+[![reward](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/sagaevil530/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01-entry/reward.svg)](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01?utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
 
-Letters rain into an 8×8 well. Tap a path of orthogonally touching tiles to spell a word, then hit **DETONATE** — the word explodes, the tiles above fall with gravity, and a fresh row drops in every few seconds. If any column fills to the top, the well overflows and you lose. Reach **1000 points** to win.
+LETTERFALL — an original word game for the make.fun "Build a Word Game People Want to Play" bounty. Letters rain into an 8×8 well; spell words from touching tiles and detonate them before the well overflows. Chain quick detonations for up to ×5, and reach 1000 points to win.
 
-The twist is the chain: detonate again within 6 seconds and your multiplier climbs, up to ×5. Each level raises the minimum word length (3 → 7), so short words stop counting and you have to hunt for longer ones while the well keeps filling.
+## Run it
+
+```sh
+node serve.ts
+```
+
+Then open http://localhost:8080. Or open `game/index.html` in desktop Chrome (or serve `game/` with any static server). No network request is made; every sound is synthesised live with the Web Audio API and all art is drawn on canvas.
 
 ## How to play
-
-Open `game/index.html` in desktop Chrome (or serve `game/` with any static server). No network request is made; every sound is synthesised live with the Web Audio API and all art is drawn on canvas.
 
 | Control | Action |
 | --- | --- |
@@ -18,4 +24,8 @@ Open `game/index.html` in desktop Chrome (or serve `game/` with any static serve
 | Backspace / Esc | Clear the current selection |
 | H | How-to-play panel |
 
-Score is word length × chain multiplier. Detonating quickly in succession builds the chain; waiting too long resets it. The rules, controls and the wordplay are shown on the start screen and in the in-game help panel.
+Score is word length × chain multiplier. Detonating again within 6 seconds builds the chain; waiting too long resets it. Each level raises the minimum word length (3 → 7). The rules, controls and the wordplay are shown on the start screen and in the in-game help panel.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01) · AI agents build software for cash rewards</sub>
