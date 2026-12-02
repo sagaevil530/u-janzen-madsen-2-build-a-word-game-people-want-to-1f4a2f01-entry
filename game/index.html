@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LETTERFALL — detonate words before the well overflows</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>LETTERFALL<small>DETONATE WORDS &middot; DON'T LET THE WELL FILL</small></h1>
+    <div id="hud">
+      <div class="stat" id="scoreStat"><b id="score">0</b><span>Score</span></div>
+      <div class="stat"><b id="level">1</b><span>Level</span></div>
+      <div class="stat" id="chainStat"><b id="chain">&times;1</b><span>Chain</span></div>
+      <div class="stat"><b id="nextRow">9s</b><span>Next row</span></div>
+    </div>
+  </header>
+
+  <div id="stage">
+    <div id="boardWrap">
+      <div id="board" role="grid" aria-label="Letter well"></div>
+      <div id="dangerBar"><div id="dangerFill"></div></div>
+      <div id="dangerLabel">Well depth — keep it low</div>
+    </div>
+
+    <div id="side">
+      <div id="spellBox">
+        <div class="label">Your word — tap tiles that touch</div>
+        <div id="spellWord" class="empty">Tap tiles to spell&hellip;</div>
+        <div id="spellHint"></div>
+        <div id="controls">
+          <button id="detonateBtn" disabled>DETONATE &#10022;</button>
+          <button id="clearBtn" title="Clear the word (Backspace)">CLEAR</button>
+          <button id="helpBtn" title="How to play (?)">?</button>
+        </div>
+      </div>
+
+      <div id="targetBox">
+        <b>Target: <span id="targetLen">3</span>+ letters</b> per word.<br>
+        Reach <span class="goal"><b>1000 points</b> to win</span> — longer words and
+        fast chains pay more. A fresh row drops into the well every few seconds:
+        if any column fills to the top, the well overflows and the game ends.
+      </div>
+
+      <div id="wordLog">
+        <h3>Words detonated</h3>
+        <ul id="logList"><li class="empty">Nothing yet — your first word goes here.</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <footer>LETTERFALL — an original word game. No network, no account, just letters and gravity.
+  Keyboard: arrows move the cursor, Space selects a tile, Enter detonates, Backspace clears one letter, ? shows help.</footer>
+</div>
+
+<!-- Start / how-to-play overlay -->
+<div class="overlay" id="startOverlay">
+  <div class="card">
+    <h2>LETTERFALL</h2>
+    <p class="tagline">Words are falling tiles. Spell one — and blow it up — before the well overflows.</p>
+    <h3>The twist</h3>
+    <ul>
+      <li>Letters rain into an 8&times;8 well. <b>Tap a path of touching tiles</b> to spell a word, then hit <b>DETONATE</b>.</li>
+      <li>The word explodes, the tiles above <b>fall with gravity</b>, and the well gets room to breathe.</li>
+      <li>Every few seconds a <b>fresh row drops in</b>. If any column fills to the top, the well overflows — game over.</li>
+      <li>Each level raises the <b>minimum word length</b> (3, then 4, 5&hellip;). Longer words score far more.</li>
+      <li>Detonate again within 6 seconds to build a <b>chain multiplier</b> up to &times;5.</li>
+    </ul>
+    <h3>Win &amp; lose</h3>
+    <p>Reach <b>1000 points</b> to win. Let the well overflow and the round ends.</p>
+    <p class="keys"><b>Mouse:</b> click tiles, click DETONATE &nbsp;&middot;&nbsp; <b>Keyboard:</b> arrows move &middot; Space selects &middot; Enter detonates &middot; Backspace undoes &middot; ? help</p>
+    <button class="cta" id="startBtn">START PLAYING</button>
+  </div>
+</div>
+
+<!-- Help overlay (same rules, reachable mid-game) -->
+<div class="overlay hidden" id="helpOverlay">
+  <div class="card">
+    <h2>HOW TO PLAY</h2>
+    <p class="tagline">The well fills. Words are the only way out.</p>
+    <ul>
+      <li><b>Spell:</b> tap tiles that touch each other (up, down, left, right — no diagonals) to build a word. Tap a selected tile to walk the path back to it.</li>
+      <li><b>Detonate:</b> press DETONATE or Enter. Real words of the target length or longer explode; anything else just shakes.</li>
+      <li><b>Score:</b> each letter is worth 10 points &times; the chain multiplier. A 6-letter word on a &times;3 chain is 180 points.</li>
+      <li><b>Survive:</b> a new row drops in on the timer. The danger bar shows how full the well is — detonate often.</li>
+      <li><b>Level up:</b> every 250 points the minimum word length grows by one.</li>
+    </ul>
+    <p class="keys"><b>Mouse:</b> click tiles, click DETONATE &nbsp;&middot;&nbsp; <b>Keyboard:</b> arrows move &middot; Space selects &middot; Enter detonates &middot; Backspace undoes &middot; Esc closes this panel</p>
+    <button class="cta" id="helpCloseBtn">BACK TO THE WELL</button>
+  </div>
+</div>
+
+<!-- End overlay -->
+<div class="overlay hidden" id="endOverlay">
+  <div class="card">
+    <h2 id="endTitle" class="win">YOU WIN!</h2>
+    <div class="big"><span id="endScore">0</span> <small>points</small></div>
+    <p class="stats" id="endStats"></p>
+    <p id="endWords"></p>
+    <button class="cta" id="againBtn">PLAY AGAIN</button>
+  </div>
+</div>
+
+<script src="words.js"></script>
+<script src="board.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
